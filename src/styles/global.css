@@ -102,7 +102,7 @@ img {
 /* galeria: canvas infinito, sem rolagem nativa */
 html:has(body.is-canvas),
 body.is-canvas {
-  background: var(--color-galeria-bg);
+  background: var(--bg-barras, var(--color-galeria-bg));
   height: 100%;
   min-height: 100dvh;
   overflow: hidden;
@@ -113,7 +113,8 @@ body.is-canvas {
   inset: 0;
   height: auto;
   min-height: 0;
-  background: var(--color-galeria-bg);
+  /* o canvas é o elemento fixo que toca as bordas: o Safari iOS lê a cor das barras dele, então ele segue --bg-barras (a mesma de html e do theme-color) */
+  background: var(--bg-barras, var(--color-galeria-bg));
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -131,6 +132,9 @@ body.is-canvas {
 }
 .barra-cor--topo {
   top: 0;
+  /* no topo a navbar (fixa, transparente) é o que o Safari encontra na borda e ele não tira a cor dela: a tira sobe acima do canvas (abaixo da navbar) e vira a referência */
+  height: 4px;
+  z-index: calc(var(--z-fixed) - 2);
 }
 .barra-cor--base {
   bottom: 0;

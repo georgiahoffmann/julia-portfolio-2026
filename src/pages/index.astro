@@ -980,6 +980,20 @@ const projetosLista = await Promise.all(
       transform 0.9s var(--ease-soft) calc(var(--i) * var(--passo) + var(--atraso, 0ms)),
       filter 0.8s var(--ease-soft) calc(var(--i) * var(--passo) + var(--atraso, 0ms));
   }
+  /* mobile: o blur por letra (centenas de camadas com filtro) travava a rolagem; a entrada segue com subida + opacidade */
+  @media (max-width: 767px) {
+    .tx .letra {
+      filter: none;
+      transition:
+        opacity 0.25s var(--ease-soft),
+        transform 0.25s var(--ease-soft);
+    }
+    .tx.is-visivel .letra {
+      transition:
+        opacity 0.8s var(--ease-soft) calc(var(--i) * var(--passo) + var(--atraso, 0ms)),
+        transform 0.9s var(--ease-soft) calc(var(--i) * var(--passo) + var(--atraso, 0ms));
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .tx .letra,
     .tx.is-visivel .letra {

@@ -823,19 +823,50 @@ if (camera && esfera && jujuImg && area && linhas) {
 
   // fundo da página + cor das barras do Safari (iOS): html, wrapper (--color-galeria-bg) e <meta theme-color> sempre juntos
   let metaTema = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const graoFundo = document.querySelector<HTMLElement>('.grao[style*="--grao-bg"]');
   const secoesBg = ['.foto-seq', '.sobre-seq', '.proj-seq', '.rod-seq'].map((q) => document.querySelector<HTMLElement>(q));
   let bgAtual = '';
   let bgT = 0;
+  const blocosBarra = [document.body, ...document.querySelectorAll<HTMLElement>('.page--canvas, .barra-cor')];
   const paraHex = (c: string) => {
     const m = c.match(/\d+(\.\d+)?/g);
     return m && m.length >= 3 ? '#' + m.slice(0, 3).map((v) => Math.round(+v).toString(16).padStart(2, '0')).join('') : c;
   };
+  // o Safari só relê a cor das barras quando vê o estilo dos elementos das bordas mudar: sem a variável no <html> mudando a cada quadro,
+  // a cor final podia ficar presa na anterior (o offwhite do aviso). Depois de cada troca, o tom oscila 1/255 (imperceptível) e volta, algumas vezes.
+  // (o que fazia o Safari reler era o estilo dos elementos das bordas mudando a cada quadro; por isso a oscilação é por quadro, não por timeout)
+  let cutucaAte = 0;
+  let cutucaRodando = false;
+  let cutucaPar = false;
+  const cutucarBarras = (_c: string) => {
+    cutucaAte = performance.now() + 3500;
+    if (cutucaRodando) return;
+    cutucaRodando = true;
+    const passo = () => {
+      const m = bgAtual.match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+      if (!m) {
+        cutucaRodando = false;
+        return;
+      }
+      const agora = performance.now() < cutucaAte;
+      cutucaPar = !cutucaPar;
+      const [r, g, b] = [m[1], m[2], m[3]].map((h) => parseInt(h, 16));
+      const cor = agora && cutucaPar ? `rgb(${r} ${g} ${b > 0 ? b - 1 : b + 1})` : bgAtual;
+      for (const el of blocosBarra) el.style.backgroundColor = cor;
+      if (agora) requestAnimationFrame(passo);
+      else cutucaRodando = false;
+    };
+    requestAnimationFrame(passo);
+  };
+  addEventListener('pageshow', () => cutucarBarras(bgAtual));
   const setBg = (cor: string) => {
     const c = paraHex(cor);
     if (c === bgAtual) return;
     bgAtual = c;
+    // cor direto nos elementos que tocam as bordas (html, body, canvas e tiras): uma variável CSS no <html> invalidaria o estilo de todos os ~4 mil nós a cada troca
     root.style.backgroundColor = c;
-    root.style.setProperty('--bg-barras', c); // tiras fixas das bordas (Safari iOS 26 relê a cor delas)
+    for (const el of blocosBarra) el.style.backgroundColor = c; // Safari iOS 26 relê a cor destes elementos
+    cutucarBarras(c);
     if (metaTema) {
       // trocar o nó (e não só o atributo) força o Safari a reler o theme-color
       const novo = metaTema.cloneNode() as HTMLMetaElement;
@@ -1010,11 +1041,10 @@ if (camera && esfera && jujuImg && area && linhas) {
     document.body.classList.toggle('is-estrela', g > 0.05); // esconde o toggle de visualização
     document.body.classList.toggle('cursor-offwhite', campo > 0.7); // cursor próprio do viewport offwhite
     const bg = inOut(prog(t, T_FUNDO, 4200));
-    sp(root, '--grao-bg', bg.toFixed(3)); // grão preto no fundo claro, offwhite no escuro
+    sp(graoFundo ?? root, '--grao-bg', bg.toFixed(3)); // grão preto no fundo claro, offwhite no escuro (só na camada do grão: no <html> invalidava o estilo da página inteira a cada quadro)
     const cor = corA.map((v, k) => lerp(v, corB[k], bg));
     
     const corGaleria = `rgb(${cor.map(Math.round).join(' ')})`;
-    sp(root, '--color-galeria-bg', corGaleria);
     if (agora - bgT > 120) {
       bgT = agora; // no máx. ~8 atualizações/s: o Safari reavalia as barras a cada mudança de theme-color
       setBg(corDoFundo(corGaleria));
