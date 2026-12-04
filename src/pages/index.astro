@@ -35,8 +35,8 @@ import { ArrowDown, ArrowUpRight, ChevronsRight, Globe, LayoutGrid } from '@luci
 const soGaleria = ['black-spunky'];
 const postsTodos = (await getCollection('posts'))
   // só imagens (sem pendentes) e sem o card horizontal (talheres), que não cabe na esfera (os de `soGaleria` não vão para a esfera, então podem ser horizontais)
-  .filter((p) => p.data.tipo === 'imagem' && p.data.image && (soGaleria.includes(p.id) || p.data.desktop.w / p.data.desktop.h < 1.5))
-  .sort((a, b) => a.data.ordem - b.data.ordem);
+  .filter((p) => p.data.tipo === 'imagem' && p.data.image && (soGaleria.includes(p.id) || (p.data.desktop ? p.data.desktop.w / p.data.desktop.h : p.data.image!.width / p.data.image!.height) < 1.5))
+  .sort((a, b) => (a.data.ordem ?? Infinity) - (b.data.ordem ?? Infinity) || a.id.localeCompare(b.id));
 const ordemWeb = new Map(postsTodos.map((p, i) => [p.id, i]));
 // no DOM os da esfera vêm primeiro e os só-galeria por último; a ordem da galeria web vem de `data-ordem-web`
 const posts = [...postsTodos.filter((p) => !soGaleria.includes(p.id)), ...postsTodos.filter((p) => soGaleria.includes(p.id))];

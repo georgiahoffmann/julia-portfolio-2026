@@ -17,7 +17,7 @@ const { post, nudge, semListaWeb = false, soGaleria = false, ordemWeb } = Astro.
 const { title, tipo, image, alt, link, funcao, video, slides = [], desktop: d } = post.data;
 const frames = image ? [image, ...slides] : [];
 const carrossel = frames.length > 1;
-const ar = d.w / d.h;
+const ar = d ? d.w / d.h : image ? image.width / image.height : 0.75;
 const style = `--ar:${ar};--nudge:${nudge};`;
 const isGif = image?.format === 'gif';
 const clicavel = tipo === 'imagem' && !!image;
@@ -54,7 +54,7 @@ const tardias = carrossel
       data-sem-lista-web={semListaWeb ? '' : undefined}
       data-so-galeria={soGaleria ? '' : undefined}
       data-ordem-web={ordemWeb}
-      data-ordem-mobile={post.data.ordemMobile ?? post.data.ordem}
+      data-ordem-mobile={post.data.ordemMobile ?? post.data.ordem ?? 9999}
     >
       {carrossel ? (
         frames.map((f, i) => (

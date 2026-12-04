@@ -45,14 +45,19 @@ content:
         type: collection
         path: src/content/posts/carrosseis
         format: yaml-frontmatter
+        filename: "{primary}.md"
         operations:
-          create: false
-          delete: false
+          create: true
+          delete: true
           rename: false
         view:
           primary: title
-          fields: [title, tipo]
+          fields: [title, tipo, ordem]
           search: [title]
+          sort: [ordem, title]
+          default:
+            sort: ordem
+            order: asc
         fields:
           - name: title
             label: Título
@@ -62,6 +67,7 @@ content:
             label: Status
             type: select
             required: true
+            default: imagem
             options:
               values:
                 - name: imagem
@@ -70,6 +76,7 @@ content:
                   label: Pendente (sem imagem ainda)
           - name: image
             label: Capa (1ª lâmina)
+            description: Formato vertical ou quadrado. Imagens muito horizontais (largura 1,5x a altura ou mais) não aparecem na galeria.
             type: image
             options:
               media: posts
@@ -93,20 +100,33 @@ content:
             label: Papel dela neste trabalho
             description: Aparece ao passar o mouse na esfera.
             type: string
+          - name: ordem
+            label: Posição na galeria
+            description: 1 = primeiro. A numeração vale para carrosséis e avulsos juntos (use a lista ao lado para ver os números). Para encaixar entre dois posts, use decimal (4.5 fica entre 4 e 5). Sem número, o post vai para o fim.
+            type: number
+          - name: ordemMobile
+            label: Posição no celular (opcional)
+            description: Deixe vazio para seguir a mesma ordem do computador.
+            type: number
 
       - name: avulsos
         label: Posts avulsos
         type: collection
         path: src/content/posts/avulsos
         format: yaml-frontmatter
+        filename: "{primary}.md"
         operations:
-          create: false
-          delete: false
+          create: true
+          delete: true
           rename: false
         view:
           primary: title
-          fields: [title, tipo]
+          fields: [title, tipo, ordem]
           search: [title]
+          sort: [ordem, title]
+          default:
+            sort: ordem
+            order: asc
         fields:
           - name: title
             label: Título
@@ -116,6 +136,7 @@ content:
             label: Status
             type: select
             required: true
+            default: imagem
             description: Ao colocar uma imagem num post pendente, troque para "Publicado".
             options:
               values:
@@ -127,6 +148,7 @@ content:
                   label: Pendente (vídeo)
           - name: image
             label: Imagem
+            description: Formato vertical ou quadrado. Imagens muito horizontais (largura 1,5x a altura ou mais) não aparecem na galeria.
             type: image
             options:
               media: posts
@@ -143,6 +165,14 @@ content:
             label: Papel dela neste trabalho
             description: Aparece ao passar o mouse na esfera.
             type: string
+          - name: ordem
+            label: Posição na galeria
+            description: 1 = primeiro. A numeração vale para carrosséis e avulsos juntos (use a lista ao lado para ver os números). Para encaixar entre dois posts, use decimal (4.5 fica entre 4 e 5). Sem número, o post vai para o fim.
+            type: number
+          - name: ordemMobile
+            label: Posição no celular (opcional)
+            description: Deixe vazio para seguir a mesma ordem do computador.
+            type: number
 
   - name: projetos
     label: Projetos
@@ -172,7 +202,7 @@ content:
         required: true
       - name: imagem
         label: Capa (GIF ou imagem)
-        description: Formato horizontal (proporção 425×237). GIF fica parado até o projeto aparecer na tela.
+        description: "Formato horizontal, proporção 16:9 (por exemplo 1280×720 px). GIF fica parado até o projeto aparecer na tela."
         type: image
         options:
           media: projetos

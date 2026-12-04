@@ -19,9 +19,9 @@ const posts = defineCollection({
       link: z.string().url().optional(),
       funcao: z.string().optional(), // papel dela na criação do card (aparece ao pairar na esfera)
       video: z.string().optional(), // vídeo de um carrossel (arquivo em public/)
-      desktop: rect,
+      desktop: rect.optional(),
       mobile: rect.optional(),
-      ordem: z.number(), // ordem na galeria (web)
+      ordem: z.number().optional(), // ordem na galeria (web)
       ordemMobile: z.number().optional(), // ordem na galeria no mobile; ausente = a mesma da web
     }),
 });
