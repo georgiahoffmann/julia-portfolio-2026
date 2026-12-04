@@ -146,7 +146,7 @@ const projetosLista = await Promise.all(
       <h2 class="rod-seq__tit" data-tx="rod">Onde me <br class="so-mobile" />encontrar</h2>
       <Image class="rod-seq__juju" src={juju} alt="" widths={[600, 1200]} sizes="40vw" />
       <ContatoLinks class="rod-seq__contato" tx="rod" pilulas />
-      <a class="rod-seq__credito" data-credito href="https://www.linkedin.com/in/georgialirahoffmann/" data-href-mobile="https://www.georgiahoffmann.com/" target="_blank" rel="noopener"><span data-tx="rod" data-tx-atraso="300" style="--atraso:300ms">Powered by Georgia Hoffmann</span><ArrowUpRight size={'1em'} strokeWidth={2.2} aria-hidden="true" /></a>
+      <a class="rod-seq__credito" href="https://www.georgiahoffmann.com/" target="_blank" rel="noopener"><span data-tx="rod" data-tx-atraso="300" style="--atraso:300ms">Powered by Georgia Hoffmann</span><ArrowUpRight size={'1em'} strokeWidth={2.2} aria-hidden="true" /></a>
     </section>
     <!-- adesivo coisas-12: no mobile, arrastável por todas as seções do sobre (scripts/editar-coisas.ts); web: oculto -->
       <Image class="foto-seq__sticker" src={img.direitaBaixo} alt="" widths={[300, 600]} sizes="20vw" loading="eager" />
@@ -198,18 +198,6 @@ const projetosLista = await Promise.all(
     <ChevronsRight size={28} strokeWidth={1.6} />
   </button>
 </Base>
-
-<script>
-  // crédito da seção de contato: no mobile (< 768px) leva ao site da Georgia; na web continua no LinkedIn
-  const credito = document.querySelector<HTMLAnchorElement>('[data-credito]');
-  if (credito) {
-    const web = credito.href;
-    const mq = matchMedia('(max-width: 767px)');
-    const ajustar = () => (credito.href = mq.matches ? (credito.dataset.hrefMobile ?? web) : web);
-    ajustar();
-    mq.addEventListener('change', ajustar);
-  }
-</script>
 
 <script>
   import '../scripts/experiencia.ts';

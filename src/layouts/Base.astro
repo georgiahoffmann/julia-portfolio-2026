@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Cursor from '../components/Cursor.astro';
+import Analytics from '@vercel/analytics/astro';
 import { getEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 
@@ -55,6 +56,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/julia-regular.otf" as="font" type="font/otf" crossorigin />
+    <Analytics />
   </head>
   <body class:list={{ 'is-canvas': canvas, 'is-intro': intro }}>
     {!canvas && <div class="grao grao--fixo" style="--op-c: 0.28" aria-hidden="true"><i class="grao__c grao__c--claro" /></div>}
