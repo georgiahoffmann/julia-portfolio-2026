@@ -133,11 +133,16 @@ body.is-canvas {
 .barra-cor--topo {
   top: 0;
   /* no topo a navbar (fixa, transparente) é o que o Safari encontra na borda e ele não tira a cor dela: a tira sobe acima do canvas (abaixo da navbar) e vira a referência */
-  height: 4px;
+  height: var(--h-nav-atual);
   z-index: calc(var(--z-fixed) - 2);
 }
 .barra-cor--base {
   bottom: 0;
+}
+@media (min-width: 768px) {
+  .barra-cor {
+    display: none;
+  }
 }
 
 /* com um card expandido, o fundo perde a saturação (suave) */
@@ -200,6 +205,11 @@ html.is-modal-open .page video:not(.modal video) {
 @media (prefers-reduced-motion: reduce) {
   .grao__c {
     animation: none;
+  }
+}
+@media (max-width: 767px) {
+  .grao {
+    display: none;
   }
 }
 

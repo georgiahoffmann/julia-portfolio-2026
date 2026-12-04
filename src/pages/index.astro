@@ -92,12 +92,12 @@ const projetosLista = await Promise.all(
     <!-- seção da foto: offwhite, foto em full-bleed à esquerda (800px de altura), cantos que se endireitam ao entrar -->
     <section class="foto-seq" aria-label="Sobre mim">
       <div class="grao"><i class="grao__c grao__c--escuro"></i></div>
-      <figure class="foto-seq__fig foto-seq__fig--a"><Image src={fotos.grande} alt={fotos.grandeAlt ?? ''} widths={[600, 1200]} sizes="30vw" loading="eager" /></figure>
+      <figure class="foto-seq__fig foto-seq__fig--a"><Image src={fotos.grande} alt={fotos.grandeAlt ?? ''} widths={[600, 1200]} sizes="(max-width: 767px) 53vw, 30vw" loading="eager" /></figure>
       <div class="foto-seq__txt"><p class="foto-seq__texto" data-tx="foto">{textos.principal}</p></div>
       <div class="foto-seq__txt foto-seq__txt--topo"><p class="foto-seq__mini" data-tx="foto" data-tx-atraso="200" style="--atraso:200ms">{textos.topo}</p></div>
       <div class="foto-seq__txt foto-seq__txt--base"><p class="foto-seq__texto foto-seq__texto--m" data-tx="foto" data-tx-atraso="350" style="--atraso:350ms">{linhasBase.map((l, i) => (i < linhasBase.length - 1 ? <Fragment>{l + ' '}<br class="so-web" /></Fragment> : l))}</p></div>
-      <figure class="foto-seq__fig foto-seq__fig--b"><Image src={fotos.topo} alt={fotos.topoAlt ?? ''} widths={[500, 1000]} sizes="25vw" loading="eager" /></figure>
-      <figure class="foto-seq__fig foto-seq__fig--c"><Image src={fotos.centro} alt={fotos.centroAlt ?? ''} widths={[500, 1000]} sizes="25vw" loading="eager" /></figure>
+      <figure class="foto-seq__fig foto-seq__fig--b"><Image src={fotos.topo} alt={fotos.topoAlt ?? ''} widths={[500, 1000]} sizes="(max-width: 767px) 53vw, 25vw" loading="eager" /></figure>
+      <figure class="foto-seq__fig foto-seq__fig--c"><Image src={fotos.centro} alt={fotos.centroAlt ?? ''} widths={[500, 1000]} sizes="(max-width: 767px) 35vw, 25vw" loading="eager" /></figure>
     </section>
     <section class="sobre-seq" aria-label="Sobre">
       <div class="grao"><i class="grao__c grao__c--escuro"></i><i class="grao__c grao__c--claro"></i></div>
@@ -135,7 +135,7 @@ const projetosLista = await Promise.all(
             {pr.link && <a class="proj__behance" href={pr.link} target="_blank" rel="noopener"><span>Behance</span><ArrowUpRight size={'1em'} strokeWidth={2} aria-hidden="true" /></a>}
           </div>
           {(() => {
-            const miolo = pr.capa ? (pr.capa.format === 'gif' ? <img src={pr.poster?.src ?? pr.capa.src} data-gif={pr.poster ? pr.capa.src : undefined} data-poster={pr.poster?.src} alt={pr.titulo} width={pr.capa.width} height={pr.capa.height} /> : <Image src={pr.capa} alt={pr.titulo} widths={[600, 1000, 1600]} sizes="55vw" />) : <span class="proj__pend">{pr.titulo}<small>capa pendente</small></span>;
+            const miolo = pr.capa ? (pr.capa.format === 'gif' ? <img src={pr.poster?.src ?? pr.capa.src} data-gif={pr.poster ? pr.capa.src : undefined} data-poster={pr.poster?.src} alt={pr.titulo} width={pr.capa.width} height={pr.capa.height} /> : <Image src={pr.capa} alt={pr.titulo} widths={[600, 1000, 1600]} sizes="(max-width: 767px) 90vw, 55vw" />) : <span class="proj__pend">{pr.titulo}<small>capa pendente</small></span>;
             return pr.link ? <a class="proj__img" href={pr.link} target="_blank" rel="noopener" aria-label={`Ver o projeto ${pr.titulo}`}>{miolo}</a> : <div class="proj__img">{miolo}</div>;
           })()}
         </article>

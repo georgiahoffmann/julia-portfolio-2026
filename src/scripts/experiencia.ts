@@ -889,6 +889,28 @@ if (camera && esfera && jujuImg && area && linhas) {
     return galeria;
   };
 
+  let hdT = 0;
+  let hdGal = 0;
+  const melhorarLista = (agora: number) => {
+    const dtH = agora - hdT;
+    if (dtH < 200) return;
+    hdT = agora;
+    const vel = Math.abs(galAtual - hdGal) / dtH;
+    hdGal = galAtual;
+    if (vw >= 768 || modo !== 'galeria' || mix < 0.95 || vel > 0.4) return;
+    for (let i = 0; i < n; i++) {
+      if (!galMostra[i] || !galPos[i]) continue;
+      const hL = (galEsc[i] ?? sGaleria) * hs;
+      const y = galPos[i].y - galAtual;
+      if (y + hL / 2 < -vh * 0.5 || y - hL / 2 > vh * 1.5) continue;
+      const card = tiles[i];
+      const w = Math.ceil(Number(card.dataset.ar) * hL);
+      if (Number(card.dataset.hd ?? 0) >= w) continue;
+      card.dataset.hd = String(w);
+      for (const img of card.querySelectorAll<HTMLImageElement>('img[srcset], img[data-srcset]')) img.sizes = `${w}px`;
+    }
+  };
+
   const quadro = (agora: number) => {
     // tela de aviso do mobile (AvisoMobile): a abertura espera
     if (document.body.classList.contains('is-aviso')) {
@@ -920,6 +942,7 @@ if (camera && esfera && jujuImg && area && linhas) {
       if (Math.abs(vInercia) < 0.02) vInercia = 0;
     }
     galAtual += (galAlvo - galAtual) * (1 - Math.exp(-dt / TAU_GALERIA));
+    melhorarLista(agora);
     rolagemAtual += (rolagem - rolagemAtual) * (1 - Math.exp(-dt / TAU_ROLAGEM)); // por tempo: igual em 30, 60 ou 120 Hz
     const fase1 = curva(clamp(rolagemAtual / 0.45)) * (1 - mix); // a esfera diminui
     const camP = inOut(prog(t, T_CAMERA, 1500));
